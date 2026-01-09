@@ -1,0 +1,29 @@
+/* Minimal CSS reset for the Running App */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+/* Prevent pull-to-refresh on mobile */
+body {
+  overscroll-behavior-y: contain;
+}
+
+/* Disable text selection on buttons for app-like feel */
+button {
+  -webkit-user-select: none;
+  user-select: none;
+}

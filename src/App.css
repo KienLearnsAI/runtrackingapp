@@ -1,0 +1,466 @@
+/* =============================================================================
+   RUNNING APP - Apple-Style Minimalist Design
+
+   Design principles:
+   - White background, black/near-black text
+   - System fonts only
+   - One subtle accent color (--accent)
+   - Soft shadows only
+   - No gradients (except very subtle)
+   - Mobile-first
+   ============================================================================= */
+
+:root {
+  /* SHORTCUT: Using a calm teal as the single accent color */
+  --accent: #34c759; /* Apple's green, but you could use any calm color */
+  --accent-light: rgba(52, 199, 89, 0.1);
+
+  --text-primary: #1d1d1f;
+  --text-secondary: #86868b;
+  --text-tertiary: #aeaeb2;
+
+  --bg-primary: #ffffff;
+  --bg-secondary: #f5f5f7;
+
+  --border: #d2d2d7;
+  --shadow: rgba(0, 0, 0, 0.04);
+
+  --danger: #ff3b30;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.5;
+}
+
+#root {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* =============================================================================
+   APP CONTAINER
+   ============================================================================= */
+
+.app {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  max-width: 430px; /* iPhone Max width */
+  margin: 0 auto;
+  width: 100%;
+  min-height: 100vh;
+  background: var(--bg-primary);
+}
+
+.screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 0 20px;
+  padding-bottom: env(safe-area-inset-bottom, 20px);
+}
+
+/* =============================================================================
+   HEADER
+   ============================================================================= */
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0;
+  padding-top: max(16px, env(safe-area-inset-top));
+}
+
+.app-title {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.screen-title {
+  font-size: 17px;
+  font-weight: 600;
+  flex: 1;
+  text-align: center;
+}
+
+.nav {
+  display: flex;
+  gap: 16px;
+}
+
+.nav-btn {
+  background: none;
+  border: none;
+  font-size: 15px;
+  color: var(--accent);
+  cursor: pointer;
+  font-weight: 500;
+  padding: 0;
+}
+
+.nav-btn:active {
+  opacity: 0.7;
+}
+
+.back-btn {
+  background: none;
+  border: none;
+  font-size: 17px;
+  color: var(--accent);
+  cursor: pointer;
+  font-weight: 400;
+  padding: 0;
+  min-width: 60px;
+  text-align: left;
+}
+
+.back-btn:active {
+  opacity: 0.7;
+}
+
+.header-spacer {
+  min-width: 60px;
+}
+
+/* =============================================================================
+   MAIN CONTENT
+   ============================================================================= */
+
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 20px;
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  color: var(--text-secondary);
+  font-size: 17px;
+}
+
+/* =============================================================================
+   HOME SCREEN
+   ============================================================================= */
+
+.day-indicator {
+  font-size: 15px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 500;
+  margin-bottom: 24px;
+}
+
+.plan-card {
+  background: var(--bg-secondary);
+  border-radius: 16px;
+  padding: 24px;
+  width: 100%;
+  margin-bottom: 32px;
+  box-shadow: 0 2px 8px var(--shadow);
+}
+
+.plan-label {
+  font-size: 13px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.plan-text {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text-primary);
+}
+
+/* =============================================================================
+   BUTTONS
+   ============================================================================= */
+
+.primary-btn {
+  background: var(--text-primary);
+  color: var(--bg-primary);
+  border: none;
+  border-radius: 14px;
+  padding: 18px 48px;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.1s ease, opacity 0.1s ease;
+  margin-bottom: 24px;
+}
+
+.primary-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+/* =============================================================================
+   FEELING PROMPT
+   ============================================================================= */
+
+.feeling-prompt {
+  text-align: center;
+  margin-bottom: 24px;
+  width: 100%;
+}
+
+.feeling-label {
+  font-size: 17px;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+}
+
+.feeling-options {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.feeling-btn {
+  background: var(--bg-secondary);
+  border: none;
+  border-radius: 12px;
+  padding: 14px 24px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.feeling-btn:active {
+  background: var(--border);
+  transform: scale(0.98);
+}
+
+/* =============================================================================
+   COMPLETED STATE
+   ============================================================================= */
+
+.completed-message {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 24px;
+}
+
+/* =============================================================================
+   ENCOURAGEMENT
+   ============================================================================= */
+
+.encouragement {
+  font-size: 15px;
+  color: var(--text-tertiary);
+  font-style: italic;
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+/* =============================================================================
+   PROGRESS GRAPH
+   ============================================================================= */
+
+.progress-graph {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: auto;
+  padding-bottom: 20px;
+}
+
+.graph-label {
+  font-size: 13px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 12px;
+  font-weight: 500;
+  align-self: flex-start;
+}
+
+.graph-svg {
+  overflow: visible;
+}
+
+.graph-grid {
+  stroke: var(--border);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+
+.graph-line {
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.graph-dot {
+  fill: var(--accent);
+}
+
+.graph-dot-skipped {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.graph-day-label {
+  font-size: 10px;
+  fill: var(--text-secondary);
+}
+
+.graph-empty {
+  font-size: 14px;
+  color: var(--text-tertiary);
+  text-align: center;
+  padding: 20px;
+}
+
+/* =============================================================================
+   HISTORY SCREEN
+   ============================================================================= */
+
+.history-list {
+  list-style: none;
+  width: 100%;
+}
+
+.history-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.history-item:last-child {
+  border-bottom: none;
+}
+
+.history-date {
+  font-size: 17px;
+  color: var(--text-primary);
+}
+
+.history-status {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.history-status.done {
+  color: var(--accent);
+}
+
+.history-status.skipped {
+  color: var(--text-tertiary);
+}
+
+.empty-state {
+  color: var(--text-tertiary);
+  font-size: 17px;
+  padding: 40px;
+  text-align: center;
+}
+
+/* =============================================================================
+   SETTINGS SCREEN
+   ============================================================================= */
+
+.settings-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.settings-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  background: var(--bg-secondary);
+  border: none;
+  border-radius: 12px;
+  padding: 16px;
+  width: 100%;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s ease;
+}
+
+.settings-btn:active {
+  background: var(--border);
+}
+
+.settings-btn .settings-btn-desc {
+  display: block;
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+  font-weight: 400;
+}
+
+.settings-btn {
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.settings-btn.danger {
+  color: var(--danger);
+}
+
+/* =============================================================================
+   RESPONSIVE ADJUSTMENTS
+   ============================================================================= */
+
+/* Slightly larger screens */
+@media (min-width: 390px) {
+  .plan-text {
+    font-size: 22px;
+  }
+
+  .feeling-btn {
+    padding: 16px 28px;
+  }
+}
+
+/* Very small screens */
+@media (max-width: 350px) {
+  .feeling-options {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .feeling-btn {
+    width: 100%;
+  }
+}
